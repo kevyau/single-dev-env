@@ -8,10 +8,21 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
 
 var app = builder.Build();
 
-// Map the root endpoint with Docker whale ASCII art
-app.MapGet("/", () =>
+// Get logger for request logging
+var logger = app.Logger;
+
+// Map the root endpoint with Docker whale ASCII art using async handler
+app.MapGet("/", async (HttpContext context) =>
 {
-    return @"
+    // Log query string (equivalent to fmt.Println(r.URL.RawQuery))
+    var queryString = context.Request.QueryString.Value ?? string.Empty;
+    logger.LogInformation("{QueryString}", queryString);
+    
+    // Set content type to plain text
+    context.Response.ContentType = "text/plain; charset=utf-8";
+    
+    // Write ASCII art response using WriteAsync
+    await context.Response.WriteAsync(@"
           ##         .
     ## ## ##        ==
  ## ## ## ## ##    ===
@@ -24,7 +35,7 @@ app.MapGet("/", () =>
 	
 Hello from Docker!
 
-";
+");
 });
 
 app.Run();
