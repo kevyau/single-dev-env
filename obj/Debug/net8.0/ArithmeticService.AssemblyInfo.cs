@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ArithmeticService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a4e8c2050c58d50050c2656e3e1e4b9d996a1e46")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a1a67dcd9436fb9c5d0c758a345faab4c5cff1a")]
 [assembly: System.Reflection.AssemblyProductAttribute("ArithmeticService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ArithmeticService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
